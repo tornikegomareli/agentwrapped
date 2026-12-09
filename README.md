@@ -29,6 +29,8 @@ It needs Node 22.15 or later. A heavy year (25 GB of logs) takes about 25 second
 | --- | --- |
 | Claude Code | `~/.claude/projects/**/*.jsonl`, `~/.claude/history.jsonl`, `~/.claude/stats-cache.json` |
 | Codex | `~/.codex/sessions/**` (`.jsonl` and `.jsonl.zst`), `~/.codex/history.jsonl` |
+| Grok Build | `~/.grok/sessions/**/usage.json`, `summary.json`, `updates.jsonl` |
+| Antigravity | `~/.gemini/antigravity-cli/brain/**/transcript.jsonl`, `conversation_summaries.db` |
 | pi | `~/.pi/agent/sessions/**/*.jsonl` |
 | OpenCode | `~/.local/share/opencode/opencode.db` |
 
@@ -39,7 +41,8 @@ Everything runs on your computer. The page is one HTML file that holds totals on
 ## How the numbers are counted
 
 - Tokens are all tokens the models processed: input, output, cache writes and cache reads. Claude Code's `/stats` counts the same way.
-- Cost uses API list prices from `cli/pricing.js`, not what your plan charges.
+- Cost uses API list prices from `cli/pricing.js`, not what your plan charges. Grok Build records its own cost in `usage.json`, and that recorded cost is used instead. Antigravity records tokens but no cost.
+- Grok Build and Antigravity record every input, including dispatched tasks. Inputs over 2,000 characters are treated as pasted or dispatched and don't count as prompts.
 - Claude Code deletes transcripts after 30 days by default. For older days, the tool uses Claude Code's `/stats` cache: daily totals where the cache has them, and before that the all-time totals spread over active days by message count. Run `/stats` in Claude Code first to bring the cache up to date. To keep a full year next time, set `"cleanupPeriodDays": 365` in `~/.claude/settings.json`.
 - The rank is XP on a ladder from Iron to Challenger. XP is 100 for every 10× tokens above a million, plus 1 per active day, 1 per day of your longest streak, and 25 per agent at once beyond the first (up to 13). The tiers start at 0, 150, 250, 350, 450, 550, 650, 800, 950 and 1100 XP. Tiers below Master have four divisions, IV to I. The numbers are in `cli/rank.js`.
 

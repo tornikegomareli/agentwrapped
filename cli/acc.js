@@ -7,7 +7,7 @@ const MAX_TYPED_WORDS = 1500
 const SESSION_GAP_MIN = 10 // a pause longer than this ends an active stretch of a session
 const SHELL_WORDS = new Set(['for', 'while', 'if', 'do', 'then', 'case', 'until', 'echo', 'printf', 'true', 'false', 'test', '['])
 
-export const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex', pi: 'pi', opencode: 'OpenCode' }
+export const AGENT_NAMES = { claude: 'Claude Code', codex: 'Codex', grok: 'Grok Build', agy: 'Antigravity', pi: 'pi', opencode: 'OpenCode' }
 
 const HUMAN_PATTERNS = {
   please: /\b(please|pls|plz)\b/i,
@@ -125,7 +125,7 @@ class Acc {
     const derived = e.cached || e.estimated
     if (!derived) this.activity(e)
     if (!tokens) return
-    const cost = costOf(e.model, u)
+    const cost = e.cost ?? costOf(e.model, u)
     const idx = this.dayIndex(e.ts)
     const day = this.days[idx]
     day.tokens += tokens
@@ -433,9 +433,9 @@ export function projectName(cwd) {
 export function toolCategory(name) {
   const n = String(name).toLowerCase()
   if (n.startsWith('mcp__')) return 'mcp'
-  if (/^(bash|shell|exec_command|exec|local_shell|write_stdin|bashoutput|killshell|run_command)$/.test(n)) return 'run'
-  if (/^(read|read_file|view|view_image|notebookread|ls|list|cat)$/.test(n)) return 'read'
-  if (/^(edit|multiedit|write|apply_patch|notebookedit|patch|str_replace\w*|create_file)$/.test(n)) return 'edit'
+  if (/^(bash|shell|exec_command|exec|local_shell|write_stdin|bashoutput|killshell|run_command|run_terminal_command)$/.test(n)) return 'run'
+  if (/^(read|read_file|view|view_image|notebookread|ls|list|cat|list_dir)$/.test(n)) return 'read'
+  if (/^(edit|multiedit|write|apply_patch|notebookedit|patch|str_replace\w*|create_file|search_replace)$/.test(n)) return 'edit'
   if (/^(grep|glob|search|find|rg|toolsearch|tool_search|codebase_search)$/.test(n)) return 'search'
   if (/web|fetch|browse/.test(n)) return 'web'
   if (/^(task|agent|spawn_agent|send_message|followup_task|wait_agent|list_agents|interrupt_agent)$/.test(n)) return 'agents'

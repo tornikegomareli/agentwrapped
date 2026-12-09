@@ -75,7 +75,12 @@ export function isPriced(model) {
   return priceOf(model) !== null
 }
 
-/** "claude-opus-5-5" -> "Opus 5.5", "gpt-5.6-sol" -> "GPT-5.6 Sol" */
+/** "build-fast" -> " Build Fast" */
+function titleWords(text) {
+  return text ? ` ${text.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')}` : ''
+}
+
+/** "claude-opus-5-5" -> "Opus 5.5", "gpt-5.6-sol" -> "GPT-5.6 Sol", "grok-4.7-build" -> "Grok 4.7 Build" */
 export function modelName(model) {
   const id = String(model).toLowerCase().replace(/-\d{8}$/, '').replace(/@.*$/, '')
   const claude = id.match(/^claude-(?:(\d)-(\d)-)?([a-z]+)(?:-(\d+))?(?:-(\d+))?$/)
@@ -85,9 +90,12 @@ export function modelName(model) {
     return `${family[0].toUpperCase()}${family.slice(1)} ${version}`.trim()
   }
   const gpt = id.match(/^gpt-([\d.]+)(?:-(.+))?$/)
-  if (gpt) {
-    const suffix = (gpt[2] ?? '').split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
-    return `GPT-${gpt[1]}${suffix ? ` ${suffix}` : ''}`
-  }
+  if (gpt) return `GPT-${gpt[1]}${titleWords(gpt[2])}`
+  const grok = id.match(/^grok-([\d.]+)(?:-(.+))?$/)
+  if (grok) return `Grok ${grok[1]}${titleWords(grok[2])}`
+  const gemini = id.match(/^gemini-([\d.]+)(?:-(.+))?$/)
+  if (gemini) return `Gemini ${gemini[1]}${titleWords(gemini[2])}`
+  if (id === 'grok') return 'Grok'
+  if (id === 'gemini') return 'Gemini'
   return String(model)
 }

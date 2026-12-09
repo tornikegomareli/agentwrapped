@@ -80,6 +80,44 @@ export const MASCOTS: Record<string, Mascot> = {
       '....K.K....K.K....',
     ],
   },
+  // A dark terminal robot with red eyes.
+  grok: {
+    tile: '#d7d9e0',
+    palette: { B: '#17171b', h: '#33333a', b: '#0a0a0d', S: '#f4f4f6', E: '#ff5d5d', A: '#ff5d5d' },
+    rows: [
+      '........A.........',
+      '........b.........',
+      '.b.BBBBBBBBBBBB.b.',
+      '.b.BSSSSSSSSSSB.b.',
+      '.b.BSEBSSSSBESB.b.',
+      '.bbBSSSBBBBSSSBbb.',
+      '...BSSBSSSSBSSB...',
+      '...BSSSSSSSSSSB...',
+      '...BBBBBBBBBBBB...',
+      '...hhhhhhhhhhhh...',
+      '....b.b....b.b....',
+      '....b.b....b.b....',
+    ],
+  },
+  // A blue robot with a yellow antenna, for Antigravity.
+  agy: {
+    tile: '#a9c4ff',
+    palette: { B: '#3b6ef0', h: '#7aa2ff', b: '#274aa8', S: '#eef2ff', E: '#1a1420', A: '#fbbc04' },
+    rows: [
+      '........A.........',
+      '.......AAA........',
+      '........b.........',
+      '.b.BBBBBBBBBBBB.b.',
+      '.b.BSSSSSSSSSSB.b.',
+      '.b.BSSEESSEESSB.b.',
+      '.bbBSSEESSEESSBbb.',
+      '...BSSSSSSSSSSB...',
+      '...BBBBBBBBBBBB...',
+      '...hhhhhhhhhhhh...',
+      '....b.b....b.b....',
+      '....b.b....b.b....',
+    ],
+  },
 }
 
 /** A mascot as SVG, centered on a 20 × 20 grid: one path per color, each pixel a 1 × 1 square. */

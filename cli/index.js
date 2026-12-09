@@ -7,8 +7,10 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { createAcc } from './acc.js'
 import { rank, timeOfDay } from './rank.js'
+import { agyFiles, collectAgy } from './sources/agy.js'
 import { claudeFiles, collectClaude } from './sources/claude.js'
 import { codexFiles, collectCodex } from './sources/codex.js'
+import { grokFiles, collectGrok } from './sources/grok.js'
 import { opencodeDb, collectOpencode } from './sources/opencode.js'
 import { collectPi, piFiles } from './sources/pi.js'
 
@@ -111,6 +113,8 @@ await scan('Claude Code', await claudeFiles(), async (files, onFile) => {
   claudeInfo = await collectClaude(acc, files, onFile)
 }, 'transcript')
 await scan('Codex', await codexFiles(), (files, onFile) => collectCodex(acc, files, onFile), 'session')
+await scan('Grok Build', await grokFiles(), (files, onFile) => collectGrok(acc, files, onFile), 'session')
+await scan('Antigravity', await agyFiles(), (files, onFile) => collectAgy(acc, files, onFile), 'conversation')
 await scan('pi', await piFiles(), (files, onFile) => collectPi(acc, files, onFile), 'session')
 const db = opencodeDb()
 if (db) {
@@ -136,7 +140,7 @@ if (args.json) {
 const t = summary.totals
 if (!t.tokens && !t.prompts) {
   log(`  No agent activity found for ${year}.`)
-  log(dim('  Looked in ~/.claude, ~/.codex, ~/.pi and ~/.local/share/opencode.'))
+  log(dim('  Looked in ~/.claude, ~/.codex, ~/.grok, ~/.gemini/antigravity-cli, ~/.pi and ~/.local/share/opencode.'))
   log()
   process.exit(1)
 }
